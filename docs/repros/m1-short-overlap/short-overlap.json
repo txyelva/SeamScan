@@ -1,0 +1,145 @@
+{
+  "frames" : [
+    {
+      "anchors" : [
+        {
+          "key" : "message-1",
+          "maxY" : 222,
+          "minY" : 168
+        },
+        {
+          "key" : "message-2",
+          "maxY" : 276,
+          "minY" : 222
+        },
+        {
+          "key" : "message-3",
+          "maxY" : 330,
+          "minY" : 276
+        },
+        {
+          "key" : "message-4",
+          "maxY" : 384,
+          "minY" : 330
+        },
+        {
+          "key" : "message-5",
+          "maxY" : 438,
+          "minY" : 384
+        },
+        {
+          "key" : "message-6",
+          "maxY" : 492,
+          "minY" : 438
+        },
+        {
+          "key" : "message-7",
+          "maxY" : 546,
+          "minY" : 492
+        },
+        {
+          "key" : "message-8",
+          "maxY" : 600,
+          "minY" : 546
+        },
+        {
+          "key" : "message-9",
+          "maxY" : 654,
+          "minY" : 600
+        },
+        {
+          "key" : "message-10",
+          "maxY" : 708,
+          "minY" : 654
+        },
+        {
+          "key" : "message-11",
+          "maxY" : 762,
+          "minY" : 708
+        },
+        {
+          "key" : "message-12",
+          "maxY" : 816,
+          "minY" : 762
+        }
+      ],
+      "contentOrigin" : -0,
+      "image" : "short-overlap-00.png",
+      "overshoot" : 0,
+      "pointsWide" : 402,
+      "viewportBottom" : 840,
+      "viewportTop" : 114
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "message-14",
+          "maxY" : 206,
+          "minY" : 152
+        },
+        {
+          "key" : "message-15",
+          "maxY" : 260,
+          "minY" : 206
+        },
+        {
+          "key" : "message-16",
+          "maxY" : 314,
+          "minY" : 260
+        },
+        {
+          "key" : "message-17",
+          "maxY" : 368,
+          "minY" : 314
+        },
+        {
+          "key" : "message-18",
+          "maxY" : 422,
+          "minY" : 368
+        },
+        {
+          "key" : "message-19",
+          "maxY" : 476,
+          "minY" : 422
+        },
+        {
+          "key" : "message-20",
+          "maxY" : 530,
+          "minY" : 476
+        },
+        {
+          "key" : "message-21",
+          "maxY" : 584,
+          "minY" : 530
+        },
+        {
+          "key" : "message-22",
+          "maxY" : 638,
+          "minY" : 584
+        },
+        {
+          "key" : "message-23",
+          "maxY" : 692,
+          "minY" : 638
+        },
+        {
+          "key" : "message-24",
+          "maxY" : 746,
+          "minY" : 692
+        },
+        {
+          "key" : "message-25",
+          "maxY" : 800,
+          "minY" : 746
+        }
+      ],
+      "contentOrigin" : -718,
+      "image" : "short-overlap-01.png",
+      "overshoot" : 0,
+      "pointsWide" : 402,
+      "viewportBottom" : 840,
+      "viewportTop" : 114
+    }
+  ],
+  "group" : "short-overlap"
+}

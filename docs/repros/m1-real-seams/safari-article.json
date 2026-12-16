@@ -1,0 +1,332 @@
+{
+  "frames" : [
+    {
+      "anchors" : [
+        {
+          "key" : "Marker 001",
+          "maxY" : 214,
+          "minY" : 192
+        },
+        {
+          "key" : "Marker 002",
+          "maxY" : 334,
+          "minY" : 312
+        },
+        {
+          "key" : "Marker 003",
+          "maxY" : 454,
+          "minY" : 432
+        },
+        {
+          "key" : "Marker 004",
+          "maxY" : 574,
+          "minY" : 552
+        },
+        {
+          "key" : "Marker 005",
+          "maxY" : 694,
+          "minY" : 672
+        }
+      ],
+      "image" : "safari-article-00.png",
+      "pointsWide" : 402,
+      "viewportBottom" : 874,
+      "viewportTop" : 0
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "Marker 004",
+          "maxY" : 182,
+          "minY" : 160
+        },
+        {
+          "key" : "Marker 005",
+          "maxY" : 302,
+          "minY" : 280
+        },
+        {
+          "key" : "Marker 006",
+          "maxY" : 422,
+          "minY" : 400
+        },
+        {
+          "key" : "Marker 007",
+          "maxY" : 542,
+          "minY" : 520
+        },
+        {
+          "key" : "Marker 008",
+          "maxY" : 662,
+          "minY" : 640
+        },
+        {
+          "key" : "Marker 009",
+          "maxY" : 782,
+          "minY" : 760
+        }
+      ],
+      "image" : "safari-article-01.png",
+      "pointsWide" : 402,
+      "viewportBottom" : 874,
+      "viewportTop" : 0
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "Marker 007",
+          "maxY" : 153,
+          "minY" : 130
+        },
+        {
+          "key" : "Marker 008",
+          "maxY" : 273,
+          "minY" : 250
+        },
+        {
+          "key" : "Marker 009",
+          "maxY" : 393,
+          "minY" : 370
+        },
+        {
+          "key" : "Marker 010",
+          "maxY" : 513,
+          "minY" : 490
+        },
+        {
+          "key" : "Marker 011",
+          "maxY" : 633,
+          "minY" : 610
+        },
+        {
+          "key" : "Marker 012",
+          "maxY" : 753,
+          "minY" : 730
+        }
+      ],
+      "image" : "safari-article-02.png",
+      "pointsWide" : 402,
+      "viewportBottom" : 874,
+      "viewportTop" : 0
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "Marker 010",
+          "maxY" : 121,
+          "minY" : 98
+        },
+        {
+          "key" : "Marker 011",
+          "maxY" : 241,
+          "minY" : 218
+        },
+        {
+          "key" : "Marker 012",
+          "maxY" : 361,
+          "minY" : 338
+        },
+        {
+          "key" : "Marker 013",
+          "maxY" : 481,
+          "minY" : 458
+        },
+        {
+          "key" : "Marker 014",
+          "maxY" : 601,
+          "minY" : 578
+        },
+        {
+          "key" : "Marker 015",
+          "maxY" : 721,
+          "minY" : 698
+        }
+      ],
+      "image" : "safari-article-03.png",
+      "pointsWide" : 402,
+      "viewportBottom" : 874,
+      "viewportTop" : 0
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "Marker 014",
+          "maxY" : 209,
+          "minY" : 186
+        },
+        {
+          "key" : "Marker 015",
+          "maxY" : 329,
+          "minY" : 306
+        },
+        {
+          "key" : "Marker 016",
+          "maxY" : 449,
+          "minY" : 426
+        },
+        {
+          "key" : "Marker 017",
+          "maxY" : 569,
+          "minY" : 546
+        },
+        {
+          "key" : "Marker 018",
+          "maxY" : 689,
+          "minY" : 666
+        }
+      ],
+      "image" : "safari-article-04.png",
+      "pointsWide" : 402,
+      "viewportBottom" : 874,
+      "viewportTop" : 0
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "Marker 017",
+          "maxY" : 179,
+          "minY" : 156
+        },
+        {
+          "key" : "Marker 018",
+          "maxY" : 299,
+          "minY" : 276
+        },
+        {
+          "key" : "Marker 019",
+          "maxY" : 419,
+          "minY" : 396
+        },
+        {
+          "key" : "Marker 020",
+          "maxY" : 539,
+          "minY" : 516
+        },
+        {
+          "key" : "Marker 021",
+          "maxY" : 659,
+          "minY" : 636
+        },
+        {
+          "key" : "Marker 022",
+          "maxY" : 779,
+          "minY" : 756
+        }
+      ],
+      "image" : "safari-article-05.png",
+      "pointsWide" : 402,
+      "viewportBottom" : 874,
+      "viewportTop" : 0
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "Marker 020",
+          "maxY" : 153,
+          "minY" : 130
+        },
+        {
+          "key" : "Marker 021",
+          "maxY" : 273,
+          "minY" : 250
+        },
+        {
+          "key" : "Marker 022",
+          "maxY" : 393,
+          "minY" : 370
+        },
+        {
+          "key" : "Marker 023",
+          "maxY" : 513,
+          "minY" : 490
+        },
+        {
+          "key" : "Marker 024",
+          "maxY" : 633,
+          "minY" : 610
+        },
+        {
+          "key" : "Marker 025",
+          "maxY" : 753,
+          "minY" : 730
+        }
+      ],
+      "image" : "safari-article-06.png",
+      "pointsWide" : 402,
+      "viewportBottom" : 874,
+      "viewportTop" : 0
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "Marker 023",
+          "maxY" : 121,
+          "minY" : 98
+        },
+        {
+          "key" : "Marker 024",
+          "maxY" : 241,
+          "minY" : 218
+        },
+        {
+          "key" : "Marker 025",
+          "maxY" : 361,
+          "minY" : 338
+        },
+        {
+          "key" : "Marker 026",
+          "maxY" : 481,
+          "minY" : 458
+        },
+        {
+          "key" : "Marker 027",
+          "maxY" : 601,
+          "minY" : 578
+        },
+        {
+          "key" : "Marker 028",
+          "maxY" : 721,
+          "minY" : 698
+        }
+      ],
+      "image" : "safari-article-07.png",
+      "pointsWide" : 402,
+      "viewportBottom" : 874,
+      "viewportTop" : 0
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "Marker 027",
+          "maxY" : 214,
+          "minY" : 192
+        },
+        {
+          "key" : "Marker 028",
+          "maxY" : 334,
+          "minY" : 312
+        },
+        {
+          "key" : "Marker 029",
+          "maxY" : 454,
+          "minY" : 432
+        },
+        {
+          "key" : "Marker 030",
+          "maxY" : 574,
+          "minY" : 552
+        },
+        {
+          "key" : "Marker 031",
+          "maxY" : 694,
+          "minY" : 672
+        }
+      ],
+      "image" : "safari-article-08.png",
+      "pointsWide" : 402,
+      "viewportBottom" : 874,
+      "viewportTop" : 0
+    }
+  ],
+  "group" : "safari-article"
+}

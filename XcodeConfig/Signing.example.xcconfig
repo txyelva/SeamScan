@@ -1,0 +1,4 @@
+// 复制为 Signing.local.xcconfig，填入自己的签名团队和注册的唯一主应用标识。
+// 只做模拟器验收时无需此文件。
+DEVELOPMENT_TEAM =
+SS_BUNDLE_ID_PREFIX = org.example.seamscan

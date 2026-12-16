@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "天衣无缝";
+"NSCameraUsageDescription" = "用相机扫描纸质文档。";
+"NSPhotoLibraryUsageDescription" = "读取截图的拍摄时间用于排序，并在拼接完成后按你的选择删除原截图。";
+"NSPhotoLibraryAddUsageDescription" = "把拼好的长图和扫描件保存到相册。";

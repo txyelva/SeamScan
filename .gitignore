@@ -1,0 +1,47 @@
+# Xcode 工程由 XcodeGen 生成，不入库；改工程请改 project.yml
+*.xcodeproj
+*.xcworkspace
+!Packages/**/*.xcworkspace
+DerivedData/
+build/
+.build/
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+
+# 本机签名
+XcodeConfig/Signing.local.xcconfig
+
+# 生成的 Info.plist / entitlements（由 project.yml 生成）
+App/Info.plist
+App/ScanSew.entitlements
+Extensions/*/Info.plist
+Extensions/*/*.entitlements
+
+.DS_Store
+
+# 开发环境、密钥、签名材料与本地评测
+.*-worktrees/
+.worktrees/
+.env
+.env.*
+*.local.xcconfig
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.cer
+*.keychain*
+*.xcarchive
+*.xcresult
+*.ipa
+*.dSYM
+*.pkg
+*.dmg
+*.profraw
+__pycache__/
+*.py[cod]
+providers.local.json
+user-fixtures/

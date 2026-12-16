@@ -1,0 +1,307 @@
+# ScanSew 工程定义（XcodeGen）。
+#
+# 不提交 .xcodeproj：新增 Swift 文件放进对应目录即可，运行 scripts/gen.sh 重新生成工程。
+# 要改编译设置、加 target、加权限说明，都改这个文件，不要在 Xcode 里改（下次生成会被覆盖）。
+name: ScanSew
+options:
+  bundleIdPrefix: org.example.seamscan
+  developmentLanguage: zh-Hans
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+configs:
+  Debug: debug
+  Release: release
+  Direct: release
+
+configFiles:
+  Debug: XcodeConfig/Signing.xcconfig
+  Release: XcodeConfig/Signing.xcconfig
+  Direct: XcodeConfig/Signing.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "19"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"          # 只做 iPhone
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+
+packages:
+  ScanSewKit:
+    path: Packages/ScanSewKit
+
+targets:
+  ScanSew:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: [Theme/SilkTheme.swift]
+      - path: App/Theme/SilkTheme.swift
+    dependencies:
+      - package: ScanSewKit
+        product: SharedKit
+      - package: ScanSewKit
+        product: StitchKit
+      - package: ScanSewKit
+        product: ScanKit
+      - package: ScanSewKit
+        product: LibraryKit
+      - package: ScanSewKit
+        product: ScanSewAppCore
+      - target: BroadcastExtension
+      - target: ShareExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(SS_BUNDLE_ID_PREFIX)
+        PRODUCT_NAME: ScanSew
+        TARGETED_DEVICE_FAMILY: "1"  # 覆盖 XcodeGen 的 iPhone + iPad target 默认值
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # App 层默认在主线程（SwiftUI 页面与模型）；耗时工作放在 ScanSewKit 的 @concurrent / nonisolated 函数里
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: 天衣无缝
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSCameraUsageDescription: 用相机扫描纸质文档。
+        NSPhotoLibraryUsageDescription: 读取截图的拍摄时间用于排序，并在拼接完成后按你的选择删除原截图。
+        NSPhotoLibraryAddUsageDescription: 把拼好的长图和扫描件保存到相册。
+        ITSAppUsesNonExemptEncryption: false
+        SSAppGroupIdentifier: $(SS_APP_GROUP)
+        SSBroadcastExtensionBundleID: $(SS_BUNDLE_ID_PREFIX).broadcast
+        CFBundleURLTypes:
+          - CFBundleURLName: $(SS_BUNDLE_ID_PREFIX)
+            CFBundleURLSchemes: [seamscan]
+    entitlements:
+      path: App/ScanSew.entitlements
+      properties:
+        com.apple.security.application-groups: [$(SS_APP_GROUP)]
+
+  ScanSewMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: MacApp
+        excludes: [Resources]
+      - path: App/Features/Stitch/StitchPreview.swift
+      - path: App/Features/Stitch/StitchRedactionControls.swift
+      - path: App/Theme/SilkTheme.swift
+      - path: MacApp/Resources/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: App/Resources/Assets.xcassets
+    dependencies:
+      - package: ScanSewKit
+        product: SharedKit
+      - package: ScanSewKit
+        product: StitchKit
+      - package: ScanSewKit
+        product: ScanKit
+      - package: ScanSewKit
+        product: LibraryKit
+      - package: ScanSewKit
+        product: ScanSewAppCore
+      - package: ScanSewKit
+        product: MarkupKit
+      - package: ScanSewKit
+        product: CaptureKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(SS_BUNDLE_ID_PREFIX)
+        PRODUCT_NAME: ScanSewMac
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: MacApp/Resources/Info.plist
+        TARGETED_DEVICE_FAMILY: ""
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: MacApp/Resources/SeamScanMac.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+      configs:
+        Direct:
+          CODE_SIGN_ENTITLEMENTS: MacApp/Resources/SeamScanMacDirect.entitlements
+
+  ScanSewMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources: [MacTests]
+    dependencies:
+      - target: ScanSewMac
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(SS_BUNDLE_ID_PREFIX).mac-tests
+        TARGETED_DEVICE_FAMILY: ""
+
+  # 滚动截长图：系统录屏的直播扩展。内存上限约 50 MB，只能链接轻量模块。
+  BroadcastExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/BroadcastExtension
+    dependencies:
+      - package: ScanSewKit
+        product: SharedKit
+      - package: ScanSewKit
+        product: StitchKit
+      - sdk: ReplayKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(SS_BUNDLE_ID_PREFIX).broadcast
+        PRODUCT_NAME: BroadcastExtension
+        TARGETED_DEVICE_FAMILY: "1"  # 覆盖 XcodeGen 的 iPhone + iPad target 默认值
+        SKIP_INSTALL: YES
+    info:
+      path: Extensions/BroadcastExtension/Info.plist
+      properties:
+        CFBundleDisplayName: 天衣无缝
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        SSAppGroupIdentifier: $(SS_APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    entitlements:
+      path: Extensions/BroadcastExtension/BroadcastExtension.entitlements
+      properties:
+        com.apple.security.application-groups: [$(SS_APP_GROUP)]
+
+  # 分享菜单入口：相册多选截图 → 分享 → 拼长图（M5-1）
+  ShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/ShareExtension
+    dependencies:
+      - package: ScanSewKit
+        product: SharedKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(SS_BUNDLE_ID_PREFIX).share
+        PRODUCT_NAME: ShareExtension
+        TARGETED_DEVICE_FAMILY: "1"  # 覆盖 XcodeGen 的 iPhone + iPad target 默认值
+        SKIP_INSTALL: YES
+    info:
+      path: Extensions/ShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: 拼长图
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        SSAppGroupIdentifier: $(SS_APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsImageWithMaxCount: 300
+    entitlements:
+      path: Extensions/ShareExtension/ShareExtension.entitlements
+      properties:
+        com.apple.security.application-groups: [$(SS_APP_GROUP)]
+
+  AcceptanceFixture:
+    type: application
+    platform: iOS
+    sources: [SimAcceptance/Fixture]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(SS_BUNDLE_ID_PREFIX).acceptance-fixture
+
+  SimAcceptanceUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - SimAcceptance/UITests
+      - Tools/SimAcceptance/Sources/AcceptanceModel
+    dependencies:
+      - target: AcceptanceFixture
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(SS_BUNDLE_ID_PREFIX).acceptance-ui
+
+  AIRestoreUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [SimAcceptance/AIUITests]
+    dependencies:
+      - target: ScanSew
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(SS_BUNDLE_ID_PREFIX).ai-restore-ui
+        TEST_TARGET_NAME: ScanSew
+
+  ScanSewTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - AppTests
+      - Packages/ScanSewKit/Tests/ScanKitTests/Build15BookFixtureTests.swift
+    dependencies:
+      - target: ScanSew
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(SS_BUNDLE_ID_PREFIX).tests
+
+schemes:
+  ScanSewMac:
+    build:
+      targets:
+        ScanSewMac: all
+    test:
+      targets: [ScanSewMacTests]
+    run:
+      config: Debug
+    archive:
+      config: Release
+
+  ScanSew:
+    build:
+      targets:
+        ScanSew: all
+    test:
+      targets: [ScanSewTests]
+    run:
+      config: Debug
+    archive:
+      config: Release
+
+  SimAcceptance:
+    build:
+      targets:
+        AcceptanceFixture: all
+        SimAcceptanceUITests: [test]
+    test:
+      targets:
+        - name: SimAcceptanceUITests
+          parallelizable: false
+
+  AIRestoreAcceptance:
+    build:
+      targets:
+        ScanSew: all
+    test:
+      targets:
+        - name: AIRestoreUITests
+          parallelizable: false

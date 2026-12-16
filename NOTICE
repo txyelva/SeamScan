@@ -1,0 +1,55 @@
+SeamScan (天衣无缝)
+Copyright 2026 txyelva
+
+The project code is licensed under the Apache License, Version 2.0.
+See LICENSE. The following notices identify included resources and their
+origins. They do not replace the terms that apply to third-party material.
+
+Fonts
+-----
+
+Packages/ScanSewKit/Sources/ScanKit/Resources/Fonts/ contains four compressed
+font files distributed under the SIL Open Font License, Version 1.1.
+
+  ScanSewNotoSerifSC-Regular.ttf.deflate
+  ScanSewNotoSerifSC-SemiBold.ttf.deflate
+  ScanSewPDFEmDash-Regular.ttf.deflate
+  ScanSewPDFEmDash-SemiBold.ttf.deflate
+
+The first two are renamed subsets of Noto Serif SC 2.003-H1, instantiated
+at weights 400 and 600. The two PDF faces retain the localized U+2014
+glyph from the corresponding subset to preserve em dashes in exported PDFs.
+
+Copyright 2012 Google Inc. All Rights Reserved.
+Font copyright (c) 2017–2024 Adobe. All rights reserved.
+
+The full OFL and the source and modification notes accompany the fonts in
+Fonts/OFL.txt and Fonts/NOTICE.txt under the resource directory above.
+
+Unicode data
+------------
+
+ScanKit's PDFTextRepair.swift uses the CJK Radicals Supplement portion of
+the Unicode 17.0 Equivalent_Unified_Ideograph data.
+Copyright © 2025 Unicode, Inc.
+Copyright © 1991-2026 Unicode, Inc.
+The Unicode License v3 and the permission notice for the data are in
+Packages/ScanSewKit/Sources/ScanKit/Resources/Unicode-LICENSE.txt.
+
+Brand artwork and regression fixtures
+--------------------------------------
+
+The project owner approved distribution of the following assets with SeamScan.
+
+* The eight project-owned PNGs in App/Resources/Assets.xcassets comprise
+  seven app icon images in AppIcon.appiconset and one in-app mark in
+  FlowMark.imageset. They identify SeamScan on iOS and macOS.
+* The eighteen PNGs under docs/repros/ were captured in the iOS Simulator
+  using a synthetic list, a local test article in Safari and system settings.
+  The m1-real-seams (8), m1-short-overlap (2) and m1-v-false-orange (8)
+  sets preserve reference pixels for automated tests of scroll offsets,
+  short overlaps, repeated content and seam confidence. They do not come
+  from a user's photo library.
+
+The project does not claim ownership of third-party interface elements or
+marks visible in these captures. No endorsement by their owners is implied.

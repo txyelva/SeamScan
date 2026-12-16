@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScanSew Acceptance Article</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #fbfaf5; color: #1d2d22; font: 17px system-ui }
+  main { padding: 0 24px }
+  section { height: 120px; border-top: 1px solid #b9c3b6; padding: 9px 0 }
+  h2 { font-size: 17px; line-height: 22px; margin: 0 0 4px }
+  p { margin: 0; line-height: 21px }
+</style>
+<main id="article"></main>
+<script>
+  const subjects = ['Morning market', 'Weather station', 'Harbor walk', 'Bicycle repair', 'Community garden', 'Evening ferry'];
+  const details = [
+    'The first stall opened before sunrise. Crates of pears were stacked under the striped awning.',
+    'A thin cloud covered the ridge. The wind paused briefly as the observer closed the notebook.',
+    'The water had risen past the lower stone step. Ropes tapped the side of a small blue boat.',
+    'The mechanic turned the wheel twice, adjusted the brake, and set the bicycle beside the door.',
+    'Volunteers marked the seed rows with wooden sticks. A watering can stood near the gate.',
+    'The last ferry crossed the channel with only a few passengers. Lights came on along the quay.'
+  ];
+  const article = document.getElementById('article');
+  for (let index = 0; index < 90; index++) {
+    const section = document.createElement('section');
+    section.innerHTML = '<h2>Marker ' + String(index).padStart(3, '0') + ' · ' + subjects[index % subjects.length] +
+      '</h2><p>' + details[index % details.length] + ' Entry ' + (index + 1) + '.</p>';
+    article.append(section);
+  }
+</script>
+</html>

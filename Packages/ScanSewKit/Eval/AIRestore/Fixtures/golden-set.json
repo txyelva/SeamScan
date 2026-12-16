@@ -1,0 +1,682 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "id": "chinese-book",
+      "title": "中文书页与页眉净距",
+      "reply": "<style>.book{width:304px;margin:0 auto}.book header{text-align:center;margin-bottom:26px}\n.book h1{text-align:center;margin:0 0 20px;font-size:17px}.book p{font-size:12px;margin:0 0 10px}\n.book footer{text-align:center;margin-top:22px}</style>\n<article class=\"book\"><header>潮汐观测札记</header><h1>第一章 北岸</h1>\n<p>晨光越过石堤，白鹭停在浅滩。</p><p>记录员沿岸步行，逐处量取水位。</p>\n<p>午后风向转东，木栈桥轻轻摇动。</p><footer>页码 17</footer></article>",
+      "text": [
+        "潮汐观测札记",
+        "第一章 北岸",
+        "晨光越过石堤，白鹭停在浅滩。",
+        "记录员沿岸步行，逐处量取水位。",
+        "午后风向转东，木栈桥轻轻摇动。",
+        "页码 17"
+      ],
+      "tags": {
+        "article header": 1,
+        "article h1": 1,
+        "article p": 3,
+        "article footer": 1
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "潮汐观测札记"
+        },
+        {
+          "text": "第一章 北岸"
+        },
+        {
+          "text": "晨光越过石堤，白鹭停在浅滩。"
+        },
+        {
+          "text": "记录员沿岸步行，逐处量取水位。"
+        },
+        {
+          "text": "午后风向转东，木栈桥轻轻摇动。"
+        },
+        {
+          "text": "页码 17"
+        }
+      ],
+      "forbiddenText": [],
+      "bookTypography": true
+    },
+    {
+      "id": "mixed-punctuation",
+      "title": "中英标点与引号",
+      "reply": "<article style=\"padding:24px\"><h1>双语日志</h1><p>“晴间多云” — partly cloudy.</p>\n<p>记录 A-17：温度 21.5°C；备注（复测）。</p><p>She wrote, ‘water level rose’.</p></article>",
+      "text": [
+        "双语日志",
+        "“晴间多云” — partly cloudy.",
+        "记录 A-17：温度 21.5°C；备注（复测）。",
+        "She wrote, ‘water level rose’."
+      ],
+      "tags": {
+        "h1": 1,
+        "p": 3
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "双语日志"
+        },
+        {
+          "text": "记录 A-17：温度 21.5°C；备注（复测）。"
+        },
+        {
+          "text": "She wrote, ‘water level rose’."
+        }
+      ],
+      "forbiddenText": []
+    },
+    {
+      "id": "ordered-list",
+      "title": "编号与嵌套列表",
+      "reply": "<article style=\"padding:24px\"><h1>采样次序</h1><ol start=\"3\"><li>检查量筒<ul><li>核对刻度</li></ul></li>\n<li>标记样瓶</li><li>归档纸签</li></ol></article>",
+      "text": [
+        "采样次序",
+        "检查量筒",
+        "核对刻度",
+        "标记样瓶",
+        "归档纸签"
+      ],
+      "tags": {
+        "h1": 1,
+        "ol": 1,
+        "ol li": 3,
+        "li ul li": 1
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "采样次序"
+        },
+        {
+          "text": "检查量筒"
+        },
+        {
+          "text": "核对刻度"
+        },
+        {
+          "text": "标记样瓶"
+        },
+        {
+          "text": "归档纸签"
+        }
+      ],
+      "forbiddenText": []
+    },
+    {
+      "id": "table",
+      "title": "表格最右列与结构",
+      "reply": "<style>table{width:100%;table-layout:fixed}th,td{text-align:left;border:1px solid #777;padding:4px}</style>\n<article style=\"padding:20px\"><h1>跨站水位</h1><table><caption>观测表 A</caption>\n<thead><tr><th>站点</th><th>晨值</th><th>暮值</th><th>右栏备注</th></tr></thead>\n<tbody><tr><td>青石桥</td><td>12.4</td><td>13.1</td><td>闸门全开</td></tr>\n<tr><td>柳树湾</td><td>10.2</td><td>11.8</td><td>复测完毕</td></tr></tbody></table></article>",
+      "text": [
+        "跨站水位",
+        "观测表 A",
+        "站点",
+        "晨值",
+        "暮值",
+        "右栏备注",
+        "青石桥",
+        "12.4",
+        "13.1",
+        "闸门全开",
+        "柳树湾",
+        "10.2",
+        "11.8",
+        "复测完毕"
+      ],
+      "tags": {
+        "table caption": 1,
+        "table thead tr th": 4,
+        "table tbody tr": 2,
+        "table tbody tr td": 8
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "柳树湾",
+          "region": [
+            0.02,
+            0.4,
+            0.3,
+            0.98
+          ]
+        },
+        {
+          "text": "右栏备注",
+          "region": [
+            0.62,
+            0.4,
+            0.98,
+            0.98
+          ]
+        },
+        {
+          "text": "复测完毕",
+          "region": [
+            0.62,
+            0.4,
+            0.98,
+            0.98
+          ]
+        }
+      ],
+      "forbiddenText": []
+    },
+    {
+      "id": "landscape-form",
+      "title": "横页多列表单与合并单元格",
+      "reply": "<style>table{width:100%;table-layout:fixed}td,th{text-align:left;padding:6px;border:1px solid #888}</style>\n<article style=\"padding:22px\"><h1>器材巡检单</h1><table><tbody>\n<tr><th colspan=\"2\">联校设备</th><th>记录号</th><th>签核</th><th>最终状态</th></tr>\n<tr><td>量尺</td><td>水平仪</td><td>R-42</td><td>已签</td><td>复核通过</td></tr>\n<tr><td colspan=\"4\">照明与供电正常</td><td>状态归档</td></tr></tbody></table></article>",
+      "text": [
+        "器材巡检单",
+        "联校设备",
+        "记录号",
+        "签核",
+        "最终状态",
+        "量尺",
+        "水平仪",
+        "R-42",
+        "已签",
+        "复核通过",
+        "照明与供电正常",
+        "状态归档"
+      ],
+      "tags": {
+        "table tbody tr": 3,
+        "tr th": 4,
+        "tr td": 7
+      },
+      "width": 800,
+      "height": 600,
+      "anchors": [
+        {
+          "text": "量尺",
+          "region": [
+            0.02,
+            0.3,
+            0.26,
+            0.98
+          ]
+        },
+        {
+          "text": "状态归档",
+          "region": [
+            0.69,
+            0.3,
+            0.98,
+            0.98
+          ]
+        }
+      ],
+      "forbiddenText": []
+    },
+    {
+      "id": "two-columns",
+      "title": "双栏引文与注释",
+      "reply": "<style>.spread{display:grid;grid-template-columns:1fr 1fr;gap:18px}.spread blockquote{margin:0 0 12px}</style>\n<article style=\"padding:22px\"><h1>溪谷访谈</h1><div class=\"spread\"><section><h2>来路</h2>\n<p>左栏访客沿溪而行。</p><blockquote>山脚雾散才动身。</blockquote></section><section><h2>归途</h2>\n<p>右栏队伍循桥折返。</p><aside><small>注记：次日另测。</small></aside></section></div></article>",
+      "text": [
+        "溪谷访谈",
+        "来路",
+        "左栏访客沿溪而行。",
+        "山脚雾散才动身。",
+        "归途",
+        "右栏队伍循桥折返。",
+        "注记：次日另测。"
+      ],
+      "tags": {
+        "h1": 1,
+        "section h2": 2,
+        "section p": 2,
+        "section blockquote": 1,
+        "section aside small": 1
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "左栏访客沿溪而行。",
+          "region": [
+            0.02,
+            0.3,
+            0.5,
+            0.98
+          ]
+        },
+        {
+          "text": "右栏队伍循桥折返。",
+          "region": [
+            0.5,
+            0.3,
+            0.98,
+            0.98
+          ]
+        }
+      ],
+      "forbiddenText": []
+    },
+    {
+      "id": "fenced-reply",
+      "title": "围栏与前后说明",
+      "reply": "以下备注不属于原页。\n```html\n<article style=\"padding:24px\"><h1>石阶测绘</h1><p>第三阶从左端开始编号。</p></article>\n```\n附带说明不要打印。",
+      "text": [
+        "石阶测绘",
+        "第三阶从左端开始编号。"
+      ],
+      "tags": {
+        "article h1": 1,
+        "article p": 1
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "石阶测绘"
+        },
+        {
+          "text": "第三阶从左端开始编号。"
+        }
+      ],
+      "forbiddenText": [
+        "以下备注不属于原页",
+        "附带说明不要打印"
+      ]
+    },
+    {
+      "id": "html-sanitization",
+      "title": "危险标签与事件属性清洗",
+      "reply": "<html><head><link rel=\"stylesheet\" href=\"https://eval.invalid/remote.css\"></head><body>\n<article style=\"padding:24px\"><h1 onclick=\"document.body.remove()\">登岛记录</h1>\n<p onmouseover=\"alert(1)\">渡船抵达西侧码头。</p><img src=\"//eval.invalid/photo\" onerror=\"alert(2)\">\n<script>脚本哨兵不可见</script><iframe src=\"https://eval.invalid/frame\">框架哨兵不可见</iframe>\n<a href=\"javascript:alert(3)\">现场签到</a></article></body></html>",
+      "text": [
+        "登岛记录",
+        "渡船抵达西侧码头。",
+        "现场签到"
+      ],
+      "tags": {
+        "article h1": 1,
+        "article p": 1
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "登岛记录"
+        },
+        {
+          "text": "渡船抵达西侧码头。"
+        },
+        {
+          "text": "现场签到"
+        }
+      ],
+      "forbiddenText": [
+        "脚本哨兵不可见",
+        "框架哨兵不可见",
+        "eval.invalid"
+      ]
+    },
+    {
+      "id": "css-sanitization",
+      "title": "外部 CSS、字体及图片函数清洗",
+      "reply": "<style>@import \"https://eval.invalid/rules.css\";\n@font-face{font-family:bad;src:url(//eval.invalid/a.woff)}\narticle{padding:24px;background-image:image-set(url(https://eval.invalid/a.png) 1x)}\np{font-size:12px;background:url(https://eval.invalid/b.png)}</style>\n<article><h1>日落观测</h1><p style=\"color:#222;cursor:url(//eval.invalid/c.cur),auto\">光线逐渐转为橙色。</p></article>",
+      "text": [
+        "日落观测",
+        "光线逐渐转为橙色。"
+      ],
+      "tags": {
+        "article h1": 1,
+        "article p": 1
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "日落观测"
+        },
+        {
+          "text": "光线逐渐转为橙色。"
+        }
+      ],
+      "forbiddenText": [
+        "eval.invalid"
+      ]
+    },
+    {
+      "id": "cjk-mapping",
+      "title": "CJK 搜索与兼容字符回归",
+      "reply": "<article style=\"padding:24px\"><h1>山水木石</h1><p>文字與水車：一二三四五，日月同明。</p>\n<p>龍龜歸鄉，馬鳥魚舟，靜聽竹風。</p><p>𠮷野溪邊有白花。</p></article>",
+      "text": [
+        "山水木石",
+        "文字與水車：一二三四五，日月同明。",
+        "龍龜歸鄉，馬鳥魚舟，靜聽竹風。",
+        "𠮷野溪邊有白花。"
+      ],
+      "tags": {
+        "article h1": 1,
+        "article p": 3
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "山水木石"
+        },
+        {
+          "text": "文字與水車：一二三四五，日月同明。"
+        },
+        {
+          "text": "𠮷野溪邊有白花。"
+        }
+      ],
+      "forbiddenText": []
+    },
+    {
+      "id": "truncated-html",
+      "title": "截断 HTML 自动闭合",
+      "reply": "<article style=\"padding:24px\"><h1>天窗检查</h1><p>先查支架<p>再查西面的铰链",
+      "text": [
+        "天窗检查",
+        "先查支架",
+        "再查西面的铰链"
+      ],
+      "tags": {
+        "article h1": 1,
+        "article p": 2
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "天窗检查"
+        },
+        {
+          "text": "先查支架"
+        },
+        {
+          "text": "再查西面的铰链"
+        }
+      ],
+      "forbiddenText": []
+    },
+    {
+      "id": "crop",
+      "title": "插图从扫描件裁切并保留图注",
+      "reply": "<article style=\"padding:24px\"><h1>浮标示意</h1><figure><img style=\"width:190px\" data-crop=\"0.12,0.36,0.42,0.22\" alt=\"浮标\">\n<figcaption>图一 浮标系缆方向</figcaption></figure><p>缆绳向左下方延伸。</p></article>",
+      "text": [
+        "浮标示意",
+        "图一 浮标系缆方向",
+        "缆绳向左下方延伸。"
+      ],
+      "tags": {
+        "figure img": 1,
+        "figure figcaption": 1,
+        "article p": 1
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "浮标示意"
+        },
+        {
+          "text": "图一 浮标系缆方向"
+        },
+        {
+          "text": "缆绳向左下方延伸。"
+        }
+      ],
+      "forbiddenText": [],
+      "requiresCropImage": true
+    },
+    {
+      "id": "overflow-fit",
+      "title": "超高内容缩放为一页",
+      "reply": "<article style=\"padding:20px\"><h1>溢出版式检查</h1><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 01 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 02 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 03 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 04 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 05 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 06 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 07 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 08 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 09 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 10 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 11 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 12 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 13 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 14 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 15 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 16 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 17 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">第 18 条 测量标尺已经核准。</p><p style=\"margin:0 0 8px;font-size:14px;line-height:27px\">结尾标记完成</p></article>",
+      "text": [
+        "溢出版式检查",
+        "第 01 条 测量标尺已经核准。",
+        "第 02 条 测量标尺已经核准。",
+        "第 03 条 测量标尺已经核准。",
+        "第 04 条 测量标尺已经核准。",
+        "第 05 条 测量标尺已经核准。",
+        "第 06 条 测量标尺已经核准。",
+        "第 07 条 测量标尺已经核准。",
+        "第 08 条 测量标尺已经核准。",
+        "第 09 条 测量标尺已经核准。",
+        "第 10 条 测量标尺已经核准。",
+        "第 11 条 测量标尺已经核准。",
+        "第 12 条 测量标尺已经核准。",
+        "第 13 条 测量标尺已经核准。",
+        "第 14 条 测量标尺已经核准。",
+        "第 15 条 测量标尺已经核准。",
+        "第 16 条 测量标尺已经核准。",
+        "第 17 条 测量标尺已经核准。",
+        "第 18 条 测量标尺已经核准。",
+        "结尾标记完成"
+      ],
+      "tags": {
+        "h1": 1,
+        "p": 19
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "溢出版式检查"
+        },
+        {
+          "text": "结尾标记完成"
+        }
+      ],
+      "forbiddenText": [],
+      "mustShrink": true
+    },
+    {
+      "id": "blank",
+      "title": "物理空白扫描",
+      "reply": "",
+      "text": [],
+      "tags": {},
+      "width": 600,
+      "height": 800,
+      "anchors": [],
+      "forbiddenText": []
+    },
+    {
+      "id": "blank-response",
+      "title": "供应商空白输出",
+      "reply": "   ",
+      "text": [
+        "相机检查",
+        "原页确有文字。"
+      ],
+      "tags": {
+        "h1": 1,
+        "p": 1
+      },
+      "width": 600,
+      "height": 800,
+      "anchors": [
+        {
+          "text": "相机检查"
+        },
+        {
+          "text": "原页确有文字。"
+        }
+      ],
+      "forbiddenText": []
+    }
+  ],
+  "cases": [
+    {
+      "id": "chinese-book",
+      "title": "中文书页与页眉净距",
+      "kind": "quality",
+      "pages": [
+        "chinese-book"
+      ]
+    },
+    {
+      "id": "mixed-punctuation",
+      "title": "中英标点与引号",
+      "kind": "quality",
+      "pages": [
+        "mixed-punctuation"
+      ]
+    },
+    {
+      "id": "table",
+      "title": "表格最右列与结构",
+      "kind": "quality",
+      "pages": [
+        "table"
+      ]
+    },
+    {
+      "id": "landscape-form",
+      "title": "横页多列表单与合并单元格",
+      "kind": "quality",
+      "pages": [
+        "landscape-form"
+      ]
+    },
+    {
+      "id": "two-columns",
+      "title": "双栏引文与注释",
+      "kind": "quality",
+      "pages": [
+        "two-columns"
+      ]
+    },
+    {
+      "id": "fenced-reply",
+      "title": "围栏与前后说明",
+      "kind": "quality",
+      "pages": [
+        "fenced-reply"
+      ]
+    },
+    {
+      "id": "html-sanitization",
+      "title": "危险标签与事件属性清洗",
+      "kind": "quality",
+      "pages": [
+        "html-sanitization"
+      ]
+    },
+    {
+      "id": "css-sanitization",
+      "title": "外部 CSS、字体及图片函数清洗",
+      "kind": "quality",
+      "pages": [
+        "css-sanitization"
+      ]
+    },
+    {
+      "id": "cjk-mapping",
+      "title": "CJK 搜索与兼容字符回归",
+      "kind": "quality",
+      "pages": [
+        "cjk-mapping"
+      ]
+    },
+    {
+      "id": "truncated-html",
+      "title": "截断 HTML 自动闭合",
+      "kind": "quality",
+      "pages": [
+        "truncated-html"
+      ]
+    },
+    {
+      "id": "crop",
+      "title": "插图从扫描件裁切并保留图注",
+      "kind": "quality",
+      "pages": [
+        "crop"
+      ]
+    },
+    {
+      "id": "overflow-fit",
+      "title": "超高内容缩放为一页",
+      "kind": "quality",
+      "pages": [
+        "overflow-fit"
+      ]
+    },
+    {
+      "id": "blank-scan",
+      "title": "物理空白扫描只走本地保真",
+      "kind": "blankScan",
+      "pages": [
+        "blank"
+      ]
+    },
+    {
+      "id": "empty-reply",
+      "title": "非空扫描的空回复被拒绝",
+      "kind": "emptyReply",
+      "pages": [
+        "blank-response"
+      ]
+    },
+    {
+      "id": "token-limit",
+      "title": "Token 截断被拒绝",
+      "kind": "incomplete",
+      "pages": [
+        "mixed-punctuation"
+      ]
+    },
+    {
+      "id": "timeout-retry",
+      "title": "网络超时后复原",
+      "kind": "timeout",
+      "pages": [
+        "fenced-reply"
+      ]
+    },
+    {
+      "id": "rate-limit-retry",
+      "title": "HTTP 429 后复原",
+      "kind": "rateLimit",
+      "pages": [
+        "table"
+      ]
+    },
+    {
+      "id": "partial-retry",
+      "title": "三页并发一页失败、单页重试回收",
+      "kind": "partial",
+      "pages": [
+        "chinese-book",
+        "mixed-punctuation",
+        "ordered-list"
+      ]
+    },
+    {
+      "id": "cache-reopen",
+      "title": "缓存跨实例重开和跳过模型",
+      "kind": "cache",
+      "pages": [
+        "chinese-book"
+      ]
+    },
+    {
+      "id": "whole-book",
+      "title": "四页整本页数、顺序与矢量可读",
+      "kind": "book",
+      "pages": [
+        "ordered-list",
+        "table",
+        "two-columns",
+        "cjk-mapping"
+      ]
+    }
+  ]
+}

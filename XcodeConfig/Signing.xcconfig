@@ -1,0 +1,6 @@
+// 未配置开发者账号时可以直接生成工程并在模拟器上测试。
+SS_BUNDLE_ID_PREFIX = org.example.seamscan
+SS_APP_GROUP = group.$(SS_BUNDLE_ID_PREFIX)
+
+// 真机配置只放在此本地文件。不要把账号和团队信息写回本文件。
+#include? "Signing.local.xcconfig"

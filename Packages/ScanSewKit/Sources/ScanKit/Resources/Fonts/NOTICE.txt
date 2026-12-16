@@ -1,0 +1,28 @@
+ScanSew Noto Serif SC Regular and SemiBold are subsets of Noto Serif SC
+2.003-H1, under the SIL Open Font License 1.1. See OFL.txt.
+Font copyright (c) 2017–2024 Adobe. All rights reserved.
+
+Source: https://github.com/google/fonts/tree/f28686556b18b801fd69acd276cfcab32fdb9387/ofl/notoserifsc
+The variable TrueType source was subset with fontTools and instantiated at
+weights 400 and 600. The subset uses a different family and PostScript name.
+
+Coverage includes all 8,105 entries of 通用规范汉字表 and the full GB2312
+character repertoire. Additional supported characters were selected from
+the traditional forms in fanti.txt, Latin, combining marks, Greek, Cyrillic,
+general and CJK punctuation, number forms, halfwidth and fullwidth forms,
+and common publishing, technical and enclosed symbols.
+Character list reference: https://github.com/jaywcjlove/table-of-general-standard-chinese-characters/tree/master/data
+
+Each .ttf.deflate file stores the uncompressed length as a little-endian
+32-bit integer followed by a raw DEFLATE stream. Core Text receives the
+original sfnt bytes after decompression. The two assets total 6,062,394 bytes.
+
+Upstream sfnt SHA-256:
+050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9
+
+The separate ScanSew PDF Em Dash faces use the zh-Hans localized U+2014
+glyph from each bundled weight, retaining its outlines and metrics. Their
+cmaps encode it only as U+2014, so PDF font subsetting cannot select U+2015
+for that glyph. These faces are also distributed under the SIL Open Font
+License 1.1. Regenerate them from the two bundled weights with
+Tools/make-pdf-emdash-fonts.py.

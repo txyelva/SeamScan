@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "SeamScan";
+"NSCameraUsageDescription" = "Use the camera to scan paper documents.";
+"NSPhotoLibraryUsageDescription" = "Read screenshot dates to sort them and delete the originals after stitching if you choose.";
+"NSPhotoLibraryAddUsageDescription" = "Save stitched images and scanned documents to your photo library.";

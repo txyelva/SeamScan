@@ -1,0 +1,435 @@
+{
+  "frames" : [
+    {
+      "anchors" : [
+        {
+          "key" : "message-1",
+          "maxY" : 222,
+          "minY" : 168
+        },
+        {
+          "key" : "message-2",
+          "maxY" : 276,
+          "minY" : 222
+        },
+        {
+          "key" : "message-3",
+          "maxY" : 330,
+          "minY" : 276
+        },
+        {
+          "key" : "message-4",
+          "maxY" : 384,
+          "minY" : 330
+        },
+        {
+          "key" : "message-5",
+          "maxY" : 438,
+          "minY" : 384
+        },
+        {
+          "key" : "message-6",
+          "maxY" : 492,
+          "minY" : 438
+        },
+        {
+          "key" : "message-7",
+          "maxY" : 546,
+          "minY" : 492
+        },
+        {
+          "key" : "message-8",
+          "maxY" : 600,
+          "minY" : 546
+        },
+        {
+          "key" : "message-9",
+          "maxY" : 654,
+          "minY" : 600
+        },
+        {
+          "key" : "message-10",
+          "maxY" : 708,
+          "minY" : 654
+        },
+        {
+          "key" : "message-11",
+          "maxY" : 762,
+          "minY" : 708
+        },
+        {
+          "key" : "message-12",
+          "maxY" : 816,
+          "minY" : 762
+        }
+      ],
+      "contentOrigin" : -0,
+      "image" : "repeated-list-00.png",
+      "overshoot" : 0,
+      "pointsWide" : 402,
+      "viewportBottom" : 840,
+      "viewportTop" : 114
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "message-8",
+          "maxY" : 190.66666666666669,
+          "minY" : 136.66666666666669
+        },
+        {
+          "key" : "message-9",
+          "maxY" : 244.66666666666669,
+          "minY" : 190.66666666666669
+        },
+        {
+          "key" : "message-10",
+          "maxY" : 298.6666666666667,
+          "minY" : 244.66666666666669
+        },
+        {
+          "key" : "message-11",
+          "maxY" : 352.6666666666667,
+          "minY" : 298.6666666666667
+        },
+        {
+          "key" : "message-12",
+          "maxY" : 406.6666666666667,
+          "minY" : 352.6666666666667
+        },
+        {
+          "key" : "message-13",
+          "maxY" : 460.6666666666667,
+          "minY" : 406.6666666666667
+        },
+        {
+          "key" : "message-14",
+          "maxY" : 514.6666666666667,
+          "minY" : 460.6666666666667
+        },
+        {
+          "key" : "message-15",
+          "maxY" : 568.6666666666667,
+          "minY" : 514.6666666666667
+        },
+        {
+          "key" : "message-16",
+          "maxY" : 622.6666666666667,
+          "minY" : 568.6666666666667
+        },
+        {
+          "key" : "message-17",
+          "maxY" : 676.6666666666667,
+          "minY" : 622.6666666666667
+        },
+        {
+          "key" : "message-18",
+          "maxY" : 730.6666666666667,
+          "minY" : 676.6666666666667
+        },
+        {
+          "key" : "message-19",
+          "maxY" : 784.6666666666667,
+          "minY" : 730.6666666666667
+        }
+      ],
+      "contentOrigin" : -409.3333333333333,
+      "image" : "repeated-list-01.png",
+      "overshoot" : 0,
+      "pointsWide" : 402,
+      "viewportBottom" : 840,
+      "viewportTop" : 114
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "message-16",
+          "maxY" : 213.33333333333337,
+          "minY" : 159.33333333333337
+        },
+        {
+          "key" : "message-17",
+          "maxY" : 267.33333333333337,
+          "minY" : 213.33333333333337
+        },
+        {
+          "key" : "message-18",
+          "maxY" : 321.33333333333337,
+          "minY" : 267.33333333333337
+        },
+        {
+          "key" : "message-19",
+          "maxY" : 375.33333333333337,
+          "minY" : 321.33333333333337
+        },
+        {
+          "key" : "message-20",
+          "maxY" : 429.33333333333337,
+          "minY" : 375.33333333333337
+        },
+        {
+          "key" : "message-21",
+          "maxY" : 483.33333333333337,
+          "minY" : 429.33333333333337
+        },
+        {
+          "key" : "message-22",
+          "maxY" : 537.3333333333334,
+          "minY" : 483.33333333333337
+        },
+        {
+          "key" : "message-23",
+          "maxY" : 591.3333333333334,
+          "minY" : 537.3333333333334
+        },
+        {
+          "key" : "message-24",
+          "maxY" : 645.3333333333334,
+          "minY" : 591.3333333333334
+        },
+        {
+          "key" : "message-25",
+          "maxY" : 699.3333333333334,
+          "minY" : 645.3333333333334
+        },
+        {
+          "key" : "message-26",
+          "maxY" : 753.3333333333334,
+          "minY" : 699.3333333333334
+        },
+        {
+          "key" : "message-27",
+          "maxY" : 807.3333333333334,
+          "minY" : 753.3333333333334
+        }
+      ],
+      "contentOrigin" : -818.6666666666666,
+      "image" : "repeated-list-02.png",
+      "overshoot" : 0,
+      "pointsWide" : 402,
+      "viewportBottom" : 839.9999999999999,
+      "viewportTop" : 114
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "message-23",
+          "maxY" : 182,
+          "minY" : 128
+        },
+        {
+          "key" : "message-24",
+          "maxY" : 236,
+          "minY" : 182
+        },
+        {
+          "key" : "message-25",
+          "maxY" : 290,
+          "minY" : 236
+        },
+        {
+          "key" : "message-26",
+          "maxY" : 344,
+          "minY" : 290
+        },
+        {
+          "key" : "message-27",
+          "maxY" : 398,
+          "minY" : 344
+        },
+        {
+          "key" : "message-28",
+          "maxY" : 452,
+          "minY" : 398
+        },
+        {
+          "key" : "message-29",
+          "maxY" : 506,
+          "minY" : 452
+        },
+        {
+          "key" : "message-30",
+          "maxY" : 560,
+          "minY" : 506
+        },
+        {
+          "key" : "message-31",
+          "maxY" : 614,
+          "minY" : 560
+        },
+        {
+          "key" : "message-32",
+          "maxY" : 668,
+          "minY" : 614
+        },
+        {
+          "key" : "message-33",
+          "maxY" : 722,
+          "minY" : 668
+        },
+        {
+          "key" : "message-34",
+          "maxY" : 776,
+          "minY" : 722
+        },
+        {
+          "key" : "message-35",
+          "maxY" : 830,
+          "minY" : 776
+        }
+      ],
+      "contentOrigin" : -1228,
+      "image" : "repeated-list-03.png",
+      "overshoot" : 0,
+      "pointsWide" : 402,
+      "viewportBottom" : 840,
+      "viewportTop" : 114
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "message-31",
+          "maxY" : 210.33333333333326,
+          "minY" : 156.33333333333326
+        },
+        {
+          "key" : "message-32",
+          "maxY" : 264.33333333333326,
+          "minY" : 210.33333333333326
+        },
+        {
+          "key" : "message-33",
+          "maxY" : 318.33333333333326,
+          "minY" : 264.33333333333326
+        },
+        {
+          "key" : "message-34",
+          "maxY" : 372.33333333333326,
+          "minY" : 318.33333333333326
+        },
+        {
+          "key" : "message-35",
+          "maxY" : 426.33333333333326,
+          "minY" : 372.33333333333326
+        },
+        {
+          "key" : "message-36",
+          "maxY" : 480.33333333333326,
+          "minY" : 426.33333333333326
+        },
+        {
+          "key" : "message-37",
+          "maxY" : 534.3333333333333,
+          "minY" : 480.33333333333326
+        },
+        {
+          "key" : "message-38",
+          "maxY" : 588.3333333333333,
+          "minY" : 534.3333333333333
+        },
+        {
+          "key" : "message-39",
+          "maxY" : 642.3333333333333,
+          "minY" : 588.3333333333333
+        },
+        {
+          "key" : "message-40",
+          "maxY" : 696.3333333333333,
+          "minY" : 642.3333333333333
+        },
+        {
+          "key" : "message-41",
+          "maxY" : 750.3333333333333,
+          "minY" : 696.3333333333333
+        },
+        {
+          "key" : "message-42",
+          "maxY" : 804.3333333333333,
+          "minY" : 750.3333333333333
+        }
+      ],
+      "contentOrigin" : -1631.6666666666667,
+      "image" : "repeated-list-04.png",
+      "overshoot" : 0,
+      "pointsWide" : 402,
+      "viewportBottom" : 840.0000000000002,
+      "viewportTop" : 114
+    },
+    {
+      "anchors" : [
+        {
+          "key" : "message-38",
+          "maxY" : 179,
+          "minY" : 125
+        },
+        {
+          "key" : "message-39",
+          "maxY" : 233,
+          "minY" : 179
+        },
+        {
+          "key" : "message-40",
+          "maxY" : 287,
+          "minY" : 233
+        },
+        {
+          "key" : "message-41",
+          "maxY" : 341,
+          "minY" : 287
+        },
+        {
+          "key" : "message-42",
+          "maxY" : 395,
+          "minY" : 341
+        },
+        {
+          "key" : "message-43",
+          "maxY" : 449,
+          "minY" : 395
+        },
+        {
+          "key" : "message-44",
+          "maxY" : 503,
+          "minY" : 449
+        },
+        {
+          "key" : "message-45",
+          "maxY" : 557,
+          "minY" : 503
+        },
+        {
+          "key" : "message-46",
+          "maxY" : 611,
+          "minY" : 557
+        },
+        {
+          "key" : "message-47",
+          "maxY" : 665,
+          "minY" : 611
+        },
+        {
+          "key" : "message-48",
+          "maxY" : 719,
+          "minY" : 665
+        },
+        {
+          "key" : "message-49",
+          "maxY" : 773,
+          "minY" : 719
+        },
+        {
+          "key" : "message-50",
+          "maxY" : 827,
+          "minY" : 773
+        }
+      ],
+      "contentOrigin" : -2041,
+      "image" : "repeated-list-05.png",
+      "overshoot" : 0,
+      "pointsWide" : 402,
+      "viewportBottom" : 840,
+      "viewportTop" : 114
+    }
+  ],
+  "group" : "repeated-list"
+}
