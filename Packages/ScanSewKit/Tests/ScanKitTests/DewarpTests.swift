@@ -1,7 +1,9 @@
 import CoreGraphics
 import CoreText
+import CryptoKit
 import Foundation
 import Testing
+import struct Vision.RecognizeTextRequest
 @testable import ScanKit
 
 /// 合成弯曲页：先渲染平直的文字页，再按「中缝在右侧」的抛物线把每一列往下推。
@@ -16,6 +18,7 @@ struct SynthCurvedPage {
     static func tops(pitch: Int, from first: Int = 100, to last: Int = 1300) -> [Int] { Array(stride(from: first, to: last, by: pitch)) }
 
     let lineTops: [Int]
+    let typeface: CTFont
     let flat: RGBAImage
     let curved: RGBAImage
     let lines: [String]
@@ -38,6 +41,7 @@ struct SynthCurvedPage {
         defer { Self.typesetLock.unlock() }
         // 每行是完整的句子（两句相连），宽度约占页宽 85%，一直写到靠近中缝。不用句子碎片：Vision 会按语言习惯「纠正」碎片，平直页都认不全
         let font = CTFontCreateWithName("PingFang SC" as CFString, Self.fontSize, nil)
+        typeface = font
         func width(_ text: String) -> Double {
             let attributed = NSAttributedString(string: text, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font])
             return CTLineGetTypographicBounds(CTLineCreateWithAttributedString(attributed), nil, nil, nil)
@@ -182,10 +186,58 @@ struct DewarpTests {
     @Test("OCR 不低于压平前（整页弯曲、书脊急弯 5% 页高）", arguments: [(0.03, 0.0), (0.05, 0.08)])
     func ocrDoesNotDegrade(_ amplitude: Double, _ spine: Double) async throws {
         let page = SynthCurvedPage(amplitude: amplitude, spineWidth: spine)
-        let before = try await ScanMetrics.ocrAccuracy(page.curved.makeImage(), truth: page.truthText)
-        let after = try await ScanMetrics.ocrAccuracy(try Dewarp().apply(page.curved.makeImage()), truth: page.truthText)
+        var input = RecognizedText.empty, output = RecognizedText.empty
+        let before = try await ScanMetrics.ocrAccuracy(page.curved.makeImage(), truth: page.truthText) { input = $0 }
+        let flattened = try Dewarp().apply(page.curved.makeImage())
+        let after = try await ScanMetrics.ocrAccuracy(flattened, truth: page.truthText) { output = $0 }
         print(String(format: "[dewarp] OCR 弯曲 %.2f 书脊 %.2f：%.4f → %.4f", amplitude, spine, before, after))
+        if amplitude == 0.03, spine == 0, after < before {
+            reportOCRDifference(page, flattened: flattened, input: input, output: output)
+        }
         #expect(after >= before, "\(before) → \(after)")
+    }
+
+    private func reportOCRDifference(_ page: SynthCurvedPage, flattened: CGImage,
+                                     input: RecognizedText, output: RecognizedText) {
+        func hash(_ bytes: Data) -> String {
+            SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+        }
+        func pixels(_ image: RGBAImage) -> String {
+            // noneSkipLast 的占位字节无图像含义，统一为不透明再比较。
+            var bytes = image.pixels
+            for i in stride(from: 3, to: bytes.count, by: 4) { bytes[i] = 255 }
+            return hash(Data(bytes))
+        }
+        let version = CTFontCopyName(page.typeface, kCTFontVersionNameKey) as String? ?? "unknown"
+        print("[dewarp-diff] \(ProcessInfo.processInfo.operatingSystemVersionString) font=\(CTFontCopyPostScriptName(page.typeface)) \(version) \(CTFontGetSize(page.typeface))pt")
+        print("[dewarp-diff] Vision RecognizeTextRequest \(RecognizeTextRequest().revision) accurate correction=true \(VisionTextRecognizer.defaultLanguages)")
+        print("[dewarp-diff] SHA256 truthUTF8=\(hash(Data(page.truthText.utf8))) flat=\(pixels(page.flat)) curved=\(pixels(page.curved)) flattened=\(pixels(RGBAImage(flattened)))")
+
+        func characters(_ text: String) -> [Character] { Array(text.filter { !$0.isWhitespace }) }
+        func line(_ result: RecognizedText, at index: Int) -> String {
+            var end = 0
+            for (i, row) in result.lines.enumerated() {
+                end += characters(row.text).count
+                if index < end || i == result.lines.count - 1 {
+                    return "line=\(i) box=\(row.boundingBox) confidence=\(row.confidence)"
+                }
+            }
+            return "no lines"
+        }
+        let truth = characters(page.truthText)
+        // 与评分相同，位置从 0 开始且忽略空白。替换会同时列出真值缺字和识别多字。
+        for (stage, result) in [("before", input), ("after", output)] {
+            let edits = characters(result.plainText).difference(from: truth)
+            for edit in edits.prefix(8) {
+                let side: String, index: Int, glyph: Character
+                switch edit {
+                case let .remove(i, c, _): (side, index, glyph) = ("truth", i, c)
+                case let .insert(i, c, _): (side, index, glyph) = ("ocr", i, c)
+                }
+                let codes = glyph.unicodeScalars.map { String(format: "U+%04X", $0.value) }.joined(separator: "+")
+                print("[dewarp-diff] \(stage) \(side)[\(index)]=\(glyph) \(codes) before:\(line(input, at: index)) after:\(line(output, at: index))")
+            }
+        }
     }
 
     /// 总装复核（build/acceptance/m6/dewarp-review）发现的两个问题：

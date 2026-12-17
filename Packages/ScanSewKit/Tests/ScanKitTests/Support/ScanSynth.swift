@@ -293,7 +293,8 @@ enum ScanMetrics {
     }
 
     /// 字符级 OCR 准确率：1 − 编辑距离 ÷ 真值长度（忽略空白）
-    static func ocrAccuracy(_ image: CGImage, truth: String) async throws -> Double {
+    static func ocrAccuracy(_ image: CGImage, truth: String,
+                            capture: (RecognizedText) -> Void = { _ in }) async throws -> Double {
         // 本机负载高时 Vision 偶尔直接报错（recognitionFailed，不是认错字）：最多重试 2 次，准确率断言不变
         var attempt = 0
         var recognized: RecognizedText?
@@ -303,6 +304,8 @@ enum ScanMetrics {
                 try await Task.sleep(for: .milliseconds(200))
             }
         }
+        // 诊断必须使用本次评分的识别结果，不能再请求一次 Vision。
+        capture(recognized!)
         let text = recognized!.plainText
         let a = Array(text.filter { !$0.isWhitespace }), b = Array(truth.filter { !$0.isWhitespace })
         var previous = Array(0...b.count)

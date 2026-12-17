@@ -148,6 +148,120 @@ struct LibraryKitTests {
         #expect(try store.search("重试文字").map(\.id) == [document.id])
     }
 
+    @Test("单独插入失败，同一上下文和重开库都只有原文档")
+    func isolatedInsertFailure() async throws {
+        try await checkFailedWrite { store, _ in
+            let image = try makePage()
+            await #expect(throws: (any Error).self) {
+                _ = try await store.createDocument(title: "失败的插入", pageImages: [image])
+            }
+            #expect(try store.search("失败的插入").isEmpty)
+            #expect(store.context.insertedModelsArray.isEmpty)
+        }
+    }
+
+    @Test("单独删除失败，同一上下文和重开库都保留原文档及图片")
+    func isolatedDeleteFailure() async throws {
+        try await checkFailedWrite { store, document in
+            #expect(throws: (any Error).self) { try store.delete(document) }
+            #expect(store.context.deletedModelsArray.isEmpty)
+            #expect(!document.isDeleted)
+        }
+    }
+
+    @Test("覆盖 OCR 失败，原文字、版面及无关草稿不变")
+    func isolatedRecognitionFailure() async throws {
+        try await checkFailedWrite { store, document in
+            let page = try #require(document.pages.first)
+            #expect(throws: (any Error).self) {
+                try store.saveRecognition(text: "失败的覆盖", layout: Data([9]), for: page)
+            }
+            #expect(page.recognizedText == "原文字")
+            #expect(page.recognizedTextLayout == Data([1, 2]))
+            #expect(try store.search("失败的覆盖").isEmpty)
+        }
+    }
+
+    @Test("提交只同步目标记录，保留调用方的页面引用和未提交编辑")
+    func successfulWritePreservesDrafts() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "scansew-draft-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = try LibraryStore(inMemory: true, rootDirectory: root)
+        store.context.autosaveEnabled = false
+        let image = try makePage()
+        let other = try await store.createDocument(title: "已保存", pageImages: [image])
+        other.title = "草稿"
+        let doc = try await store.createDocument(pageImages: [image])
+        #expect(doc.modelContext === store.context)
+        let page = try #require(doc.pages.first)
+        page.filterRawValue = "gray"
+        try store.saveRecognition(text: "正文", layout: Data([3]), for: page)
+        #expect(page.recognizedText == "正文")
+        #expect(page.recognizedTextLayout == Data([3]))
+        #expect(page.filterRawValue == "gray")
+        #expect(try store.document(withID: doc.id)?.pages.first === page)
+        let reader = ModelContext(store.container)
+        let saved = try #require(try reader.fetch(FetchDescriptor<ScanPage>()).first { $0.id == page.id })
+        #expect(saved.recognizedText == "正文")
+        #expect(saved.recognizedTextLayout == Data([3]))
+        #expect(saved.filterRawValue == "original")
+        try store.delete(doc)
+        #expect(try store.search("").map(\.id) == [other.id])
+        #expect(other.title == "草稿")
+        #expect(store.context.hasChanges)
+        let reopened = ModelContext(store.container)
+        #expect(try reopened.fetch(FetchDescriptor<ScanDocument>()).map(\.title) == ["已保存"])
+    }
+
+    // 每次只注入一次只读保存失败，避免前一次失败遗留的对象干扰判定。
+    private func checkFailedWrite(_ attempt: @MainActor (LibraryStore, ScanDocument) async throws -> Void) async throws {
+        let files = FileManager.default
+        let root = files.temporaryDirectory.appending(path: "scansew-write-\(UUID())")
+        try files.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? files.removeItem(at: root) }
+        let images = root.appending(path: "Scans")
+        let database = root.appending(path: "library.store")
+        let writable = ModelConfiguration(schema: LibraryStore.schema, url: database)
+        let id: UUID, otherID: UUID, pageID: UUID
+        let imageURL: URL
+        do {
+            let store = try LibraryStore(configuration: writable, rootDirectory: images)
+            let image = try makePage()
+            let doc = try await store.createDocument(title: "原件", pageImages: [image])
+            id = doc.id
+            let page = try #require(doc.pages.first)
+            pageID = page.id
+            imageURL = store.url(forRelativePath: page.originalImagePath)
+            try store.saveRecognition(text: "原文字", layout: Data([1, 2]), for: page)
+            otherID = try await store.createDocument(title: "另一份", pageImages: [image]).id
+        }
+        let bytes = try Data(contentsOf: imageURL)
+        let ids = Set([id, otherID])
+        do {
+            let readOnly = ModelConfiguration(schema: LibraryStore.schema, url: database, allowsSave: false)
+            let store = try LibraryStore(configuration: readOnly, rootDirectory: images)
+            store.context.autosaveEnabled = false
+            let original = try #require(try store.document(withID: id))
+            let other = try #require(try store.document(withID: otherID))
+            other.title = "未保存的草稿"
+            try await attempt(store, original)
+            #expect(Set(try store.search("").map(\.id)) == ids)
+            #expect(original.pages.map(\.id) == [pageID])
+            #expect(other.title == "未保存的草稿")
+            #expect(store.context.hasChanges)
+            #expect(try Data(contentsOf: imageURL) == bytes)
+            #expect(Set(try files.contentsOfDirectory(atPath: images.path)) == Set(ids.map(\.uuidString)))
+        }
+        let reopened = try LibraryStore(configuration: writable, rootDirectory: images)
+        #expect(Set(try reopened.search("").map(\.id)) == ids)
+        #expect(try reopened.document(withID: otherID)?.title == "另一份")
+        let page = try #require(try reopened.document(withID: id)?.pages.first)
+        #expect(page.id == pageID)
+        #expect(page.recognizedText == "原文字")
+        #expect(page.recognizedTextLayout == Data([1, 2]))
+        #expect(try Data(contentsOf: imageURL) == bytes)
+    }
+
     @Test("中断删除后，根据已提交的文库状态恢复或清理图片")
     func recoversInterruptedDeletion() async throws {
         let files = FileManager.default

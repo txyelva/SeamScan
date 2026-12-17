@@ -13,6 +13,15 @@ public final class LibraryStore {
 
     public var context: ModelContext { container.mainContext }
 
+    // 保存失败后，回滚不一定能清除已注册对象上的值。每次写入只持有自己的变更，
+    // 失败时丢弃整个写入上下文，不保存或撤销界面里无关的草稿。
+    private func commit(_ change: (ModelContext) throws -> Void) throws {
+        let writer = ModelContext(container)
+        writer.autosaveEnabled = false
+        try change(writer)
+        try writer.save()
+    }
+
     /// - Parameter inMemory: 测试和 SwiftUI 预览用 true。
     public convenience init(inMemory: Bool = false, rootDirectory: URL? = nil) throws {
         let configuration = ModelConfiguration(schema: Self.schema, isStoredInMemoryOnly: inMemory)
@@ -152,17 +161,16 @@ public final class LibraryStore {
                 document.pages.append(page)
             }
             try Task.checkCancellation()
-            do {
-                try context.transaction { context.insert(document) }
-            } catch {
-                context.rollback()
-                throw error
-            }
-            return document
+            try commit { $0.insert(document) }
         } catch {
             try FileManager.default.removeItem(at: folder)
             throw error
         }
+        // 保存后才有永久 ID。此时图片已归文库所有，只向调用方返回主上下文的对象。
+        guard let saved = context.model(for: document.persistentModelID) as? ScanDocument else {
+            throw LibraryError.recordNotFound
+        }
+        return saved
     }
 
     @concurrent
@@ -171,18 +179,24 @@ public final class LibraryStore {
     }
 
     public func delete(_ document: ScanDocument) throws {
+        let id = document.id
+        let hasDraft = context.hasChanges && (document.hasChanges || document.pages.contains { $0.hasChanges })
         let folder = directory(for: document)
         let staged = rootDirectory.appending(path: ".delete-\(document.id.uuidString)")
         let files = FileManager.default
         let hasImages = files.fileExists(atPath: folder.path)
         if hasImages { try files.moveItem(at: folder, to: staged) }
         do {
-            try context.transaction { context.delete(document) }
+            try commit { writer in
+                guard let stored = try documentForID(id, in: writer) else { throw LibraryError.recordNotFound }
+                writer.delete(stored)
+            }
         } catch {
-            context.rollback()
             if hasImages { try files.moveItem(at: staged, to: folder) }
             throw error
         }
+        // 同一容器的查询会看到删除。若该文档另有未保存的修改，也不让草稿重新进入查询结果。
+        if hasDraft, document.modelContext === context { context.delete(document) }
         if hasImages {
             do { try files.removeItem(at: staged) }
             catch { Log.library.error("无法清理已删除文档的图片：\(error.localizedDescription)") }
@@ -219,21 +233,41 @@ public final class LibraryStore {
 
     /// Save text and layout together so the page becomes searchable only after a successful write.
     public func saveRecognition(text: String, layout: Data, for page: ScanPage) throws {
-        do {
-            try context.transaction {
-                page.recognizedText = text
-                page.recognizedTextLayout = layout
-            }
-        } catch {
-            context.rollback()
-            throw error
+        let id = page.id
+        var query = FetchDescriptor<ScanPage>(predicate: #Predicate { $0.id == id })
+        query.fetchLimit = 1
+        try commit { writer in
+            guard let stored = try writer.fetch(query).first else { throw LibraryError.recordNotFound }
+            stored.recognizedText = text
+            stored.recognizedTextLayout = layout
         }
+
+        // 重新读取可刷新主上下文的已注册页。带有本地修改的对象可能仍保留旧值，
+        // 只同步已经提交的两个字段，不覆盖其它编辑，也不再次保存主上下文。
+        func sync(_ target: ScanPage) {
+            if target.recognizedText != text { target.recognizedText = text }
+            if target.recognizedTextLayout != layout { target.recognizedTextLayout = layout }
+        }
+        let current: ScanPage?
+        do {
+            current = try context.fetch(query).first
+        } catch {
+            // 写入已经成功，不能把刷新错误算作一次识别失败。
+            Log.library.error("无法刷新已保存的识别结果：\(error.localizedDescription)")
+            current = context.registeredModel(for: page.persistentModelID)
+        }
+        if let current, current !== page { sync(current) }
+        sync(page)
     }
 
     public func document(withID id: UUID) throws -> ScanDocument? {
+        try documentForID(id, in: context)
+    }
+
+    private func documentForID(_ id: UUID, in reader: ModelContext) throws -> ScanDocument? {
         var query = FetchDescriptor<ScanDocument>(predicate: #Predicate { $0.id == id })
         query.fetchLimit = 1
-        return try context.fetch(query).first
+        return try reader.fetch(query).first
     }
 
     public func search(_ query: String) throws -> [ScanDocument] {
@@ -253,4 +287,5 @@ public final class LibraryStore {
 public enum LibraryError: Error, Equatable {
     case emptyDocument
     case invalidPageFilters
+    case recordNotFound
 }
