@@ -94,7 +94,7 @@ public enum HTMLSanitizer {
         var css: [String] = []
         let nodes = build(tokens, css: &css, removed: &removed)
         var images = 0
-        let clean = nodes.flatMap { clean($0, images: &images, removed: &removed) }
+        let clean = nodes.flatMap { Self.clean($0, images: &images, removed: &removed) }
         var cssRemoved = 0
         let stylesheet = sanitizeStylesheet(css.joined(separator: "\n"), removed: &cssRemoved)
         return Result(nodes: clean, css: stylesheet, removed: removed + cssRemoved)

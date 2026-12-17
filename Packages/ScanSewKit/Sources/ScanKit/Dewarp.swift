@@ -190,9 +190,14 @@ public struct Dewarp: Sendable {
         let scale = Double(image.width) / Double(plane.width)
         let w0 = Double(image.width)
         // 按行的平均高度从上到下排序（找行时是从中间的纵条往外找的，顺序不保证）
-        let lines = tracks.map { $0.map { (x: (Double($0.x) + 0.5) * scale, y: ($0.y + 0.5) * scale) } }
-            .sorted { a, b in a.reduce(0) { $0 + $1.y } / Double(a.count) < b.reduce(0) { $0 + $1.y } / Double(b.count) }
-        let allX = lines.flatMap { $0.map(\.x) }
+        let scaled: [[(x: Double, y: Double)]] = tracks.map { track in
+            track.map { (x: (Double($0.x) + 0.5) * scale, y: ($0.y + 0.5) * scale) }
+        }
+        func meanY(_ line: [(x: Double, y: Double)]) -> Double {
+            line.reduce(0.0) { $0 + $1.y } / Double(line.count)
+        }
+        let lines = scaled.sorted { meanY($0) < meanY($1) }
+        let allX = lines.flatMap { line in line.map { $0.x } }
         let span = (allX.min() ?? 0, allX.max() ?? w0)
         let stripPixels = w0 / Double(max(6, stripCount))
         let segments = max(4, min(splineSegments, Int((span.1 - span.0) / (stripPixels * stripsPerSegment))))
@@ -226,7 +231,11 @@ public struct Dewarp: Sendable {
         }
         var squared = 0.0, points = 0.0
         for (i, line) in kept.enumerated() {
-            for p in line { let r = p.y - model.lineY(i, at: p.x); squared += r * r; points += 1 }
+            for p in line {
+                let r: Double = p.y - model.lineY(i, at: p.x)
+                squared += r * r
+                points += 1
+            }
         }
         model.fitError = (squared / max(1, points)).squareRoot()
         // 最外侧检测点是纵条的中心，文字还会再往外伸半条到一条宽
@@ -236,13 +245,18 @@ public struct Dewarp: Sendable {
         // 只在检测到文字的范围里找：范围外曲线被截平，斜率恒为 0，会被误选
         let w = Double(image.width)
         let samples = (0...40).map { w * Double($0) / 40 }
-        let inside = (0...40).map { model.x0 + (model.x1 - model.x0) * Double($0) / 40 }
+        let modelWidth = model.x1 - model.x0
+        let inside: [Double] = (0...40).map { model.x0 + modelWidth * Double($0) / 40 }
         var reference = model.x0, bestSlope = Double.infinity
         for x in inside {
             // 用较宽的差分（±5% 页宽）比较斜率，避免选到样条的局部小摆动
             let h = w * 0.05
             let a = max(model.x0, x - h), b = min(model.x1, x + h)
-            let slope = (0..<model.lineCount).reduce(0) { $0 + abs(model.lineY($1, at: b) - model.lineY($1, at: a)) } / max(1, b - a)
+            let totalChange = (0..<model.lineCount).reduce(0.0) { sum, i in
+                let delta = model.lineY(i, at: b) - model.lineY(i, at: a)
+                return sum + abs(delta)
+            }
+            let slope = totalChange / max(1, b - a)
             if slope < bestSlope { bestSlope = slope; reference = x }
         }
         model.targets = (0..<model.lineCount).map { model.lineY($0, at: reference) }
@@ -274,7 +288,9 @@ public struct Dewarp: Sendable {
             let b = model.lineY(model.lineCount / 2, at: span.1)
             let curvature = (1..<12).map { i in
                 let t = Double(i) / 12
-                return abs(model.lineY(model.lineCount / 2, at: span.0 + (span.1 - span.0) * t) - (a + (b - a) * t))
+                let x = span.0 + (span.1 - span.0) * t
+                let interpolated = a + (b - a) * t
+                return abs(model.lineY(model.lineCount / 2, at: x) - interpolated)
             }.max() ?? 0
             guard curvature >= max(scale * 2, model.pitch * 0.08) else { return nil }
         }

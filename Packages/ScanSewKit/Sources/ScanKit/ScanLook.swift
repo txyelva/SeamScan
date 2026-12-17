@@ -747,7 +747,8 @@ public struct ScanLook: Sendable {
         let maxIndex = curve.count - 1
         // 曲线单调：≥ white 的比值一定是纯白，≤ black 的一定是纯黑。4 个子采样都是周围 3×3 的加权平均，
         // 所以 3×3 全部在同一侧时结果和逐个子采样完全一样，直接写结果（纸面和笔画内部占绝大多数像素）
-        let white = (0...maxIndex).last { curve[$0] < 255 }.map { $0 + 1 } ?? 0          // 可能是 maxIndex + 1：没有纯白段
+        let lastNonWhite: Int? = (0...maxIndex).last { curve[$0] < 255 }
+        let white: Int = lastNonWhite.map { $0 + 1 } ?? 0  // 可能是 maxIndex + 1：没有纯白段
         let black = (0...maxIndex).first { curve[$0] > 0 }.map { $0 - 1 } ?? maxIndex    // 可能是 -1：没有纯黑段
         g.withUnsafeBufferPointer { g in
             curve.withUnsafeBufferPointer { lut in
