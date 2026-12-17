@@ -82,8 +82,14 @@ struct TrackABookFixtureTests {
                     print("[12mp] \(id) \(w)x\(h) \(ms) ms map=\(largeMapping != nil)")
                 }
                 if let analysis {
-                    let gain = analysis.horizontal.map { nodes in
-                        zip(nodes.dropFirst(), nodes).map { ($0 - $1) * Double(nodes.count - 1) / Double(color.width) }.max()!
+                    let gain: Double = analysis.horizontal.map { (nodes: [Double]) -> Double in
+                        let intervals: Double = Double(nodes.count - 1)
+                        let width: Double = Double(color.width)
+                        let scales: [Double] = zip(nodes.dropFirst(), nodes).map { next, current in
+                            let delta: Double = next - current
+                            return delta * intervals / width
+                        }
+                        return scales.max()!
                     } ?? 1
                     print("[surface] \(id) tracks=\(analysis.lineCount) error=\(analysis.fitError) pitch=\(analysis.pitch) maxShift=\(analysis.maxShift) maxScale=\(gain)")
                 }
