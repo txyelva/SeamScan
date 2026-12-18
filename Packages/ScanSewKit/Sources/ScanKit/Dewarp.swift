@@ -754,9 +754,15 @@ public struct Dewarp: Sendable {
         let w3 = 0.5 * t3 - 0.5 * t2
         var result: UInt32 = 0
         for shift in stride(from: 0, through: 16, by: 8) {
-            let v = w0 * Float(p0 >> shift & 0xFF) + w1 * Float(p1 >> shift & 0xFF)
-                + w2 * Float(p2 >> shift & 0xFF) + w3 * Float(p3 >> shift & 0xFF)
-            result |= UInt32(max(0, min(255, v.rounded()))) << shift
+            let a = Float(p0 >> shift & 0xFF), b = Float(p1 >> shift & 0xFF)
+            let c = Float(p2 >> shift & 0xFF), d = Float(p3 >> shift & 0xFF)
+            let v = w0 * a + w1 * b + w2 * c + w3 * d
+            let lo = max(0,min(b-a,b-c)-8) + min(0,max(b-a,b-c)+8)
+            let hi = max(0,min(c-d,c-b)-8) + min(0,max(c-d,c-b)+8)
+            let signal = t * (1-t) * ((1-t)*lo + t*hi)
+            let adjusted = v + max(-10, min(10, signal))
+            let bounded = min(max(b,c), max(min(b,c), adjusted))
+            result |= UInt32(bounded.rounded()) << shift
         }
         return result | (p1 & 0xFF00_0000)
     }
