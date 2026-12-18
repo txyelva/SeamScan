@@ -1,9 +1,7 @@
 import CoreGraphics
 import CoreText
-import CryptoKit
 import Foundation
 import Testing
-import struct Vision.RecognizeTextRequest
 @testable import ScanKit
 
 /// 合成弯曲页：先渲染平直的文字页，再按「中缝在右侧」的抛物线把每一列往下推。
@@ -18,7 +16,6 @@ struct SynthCurvedPage {
     static func tops(pitch: Int, from first: Int = 100, to last: Int = 1300) -> [Int] { Array(stride(from: first, to: last, by: pitch)) }
 
     let lineTops: [Int]
-    let typeface: CTFont
     let flat: RGBAImage
     let curved: RGBAImage
     let lines: [String]
@@ -33,15 +30,14 @@ struct SynthCurvedPage {
     ///   - spineOnLeft: 中缝在左侧（跨页的右页）
     ///   - firstTop, lastTop: 第一行基线的位置、最后一行基线的上限（默认上下各留约 100 px 页边）
     init(amplitude: Double = 0.03, gutterShade: Float = 0, alternating: Bool = false, spineWidth: Double = 0,
-         pitch: Int = 80, spineOnLeft: Bool = false, firstTop: Int = 100, lastTop: Int = 1300, referenceFont: CTFont? = nil) {
+         pitch: Int = 80, spineOnLeft: Bool = false, firstTop: Int = 100, lastTop: Int = 1300) {
         let lineTops = Self.tops(pitch: pitch, from: firstTop, to: lastTop)
         self.lineTops = lineTops
         let w = Self.width, h = Self.height
         Self.typesetLock.lock()
         defer { Self.typesetLock.unlock() }
         // 每行是完整的句子（两句相连），宽度约占页宽 85%，一直写到靠近中缝。不用句子碎片：Vision 会按语言习惯「纠正」碎片，平直页都认不全
-        let font = referenceFont ?? CTFontCreateWithName("PingFang SC" as CFString, Self.fontSize, nil)
-        typeface = font
+        let font = CTFontCreateWithName("PingFang SC" as CFString, Self.fontSize, nil)
         func width(_ text: String) -> Double {
             let attributed = NSAttributedString(string: text, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font])
             return CTLineGetTypographicBounds(CTLineCreateWithAttributedString(attributed), nil, nil, nil)
@@ -186,58 +182,10 @@ struct DewarpTests {
     @Test("OCR 不低于压平前（整页弯曲、书脊急弯 5% 页高）", arguments: [(0.03, 0.0), (0.05, 0.08)])
     func ocrDoesNotDegrade(_ amplitude: Double, _ spine: Double) async throws {
         let page = SynthCurvedPage(amplitude: amplitude, spineWidth: spine)
-        var input = RecognizedText.empty, output = RecognizedText.empty
-        let before = try await ScanMetrics.ocrAccuracy(page.curved.makeImage(), truth: page.truthText) { input = $0 }
-        let flattened = try Dewarp().apply(page.curved.makeImage())
-        let after = try await ScanMetrics.ocrAccuracy(flattened, truth: page.truthText) { output = $0 }
+        let before = try await ScanMetrics.ocrAccuracy(page.curved.makeImage(), truth: page.truthText)
+        let after = try await ScanMetrics.ocrAccuracy(try Dewarp().apply(page.curved.makeImage()), truth: page.truthText)
         print(String(format: "[dewarp] OCR 弯曲 %.2f 书脊 %.2f：%.4f → %.4f", amplitude, spine, before, after))
-        if amplitude == 0.03, spine == 0, after < before {
-            reportOCRDifference(page, flattened: flattened, input: input, output: output)
-        }
         #expect(after >= before, "\(before) → \(after)")
-    }
-
-    private func reportOCRDifference(_ page: SynthCurvedPage, flattened: CGImage,
-                                     input: RecognizedText, output: RecognizedText) {
-        func hash(_ bytes: Data) -> String {
-            SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
-        }
-        func pixels(_ image: RGBAImage) -> String {
-            // noneSkipLast 的占位字节无图像含义，统一为不透明再比较。
-            var bytes = image.pixels
-            for i in stride(from: 3, to: bytes.count, by: 4) { bytes[i] = 255 }
-            return hash(Data(bytes))
-        }
-        let version = CTFontCopyName(page.typeface, kCTFontVersionNameKey) as String? ?? "unknown"
-        print("[dewarp-diff] \(ProcessInfo.processInfo.operatingSystemVersionString) font=\(CTFontCopyPostScriptName(page.typeface)) \(version) \(CTFontGetSize(page.typeface))pt")
-        print("[dewarp-diff] Vision RecognizeTextRequest \(RecognizeTextRequest().revision) accurate correction=true \(VisionTextRecognizer.defaultLanguages)")
-        print("[dewarp-diff] SHA256 truthUTF8=\(hash(Data(page.truthText.utf8))) flat=\(pixels(page.flat)) curved=\(pixels(page.curved)) flattened=\(pixels(RGBAImage(flattened)))")
-
-        func characters(_ text: String) -> [Character] { Array(text.filter { !$0.isWhitespace }) }
-        func line(_ result: RecognizedText, at index: Int) -> String {
-            var end = 0
-            for (i, row) in result.lines.enumerated() {
-                end += characters(row.text).count
-                if index < end || i == result.lines.count - 1 {
-                    return "line=\(i) box=\(row.boundingBox) confidence=\(row.confidence)"
-                }
-            }
-            return "no lines"
-        }
-        let truth = characters(page.truthText)
-        // 与评分相同，位置从 0 开始且忽略空白。替换会同时列出真值缺字和识别多字。
-        for (stage, result) in [("before", input), ("after", output)] {
-            let edits = characters(result.plainText).difference(from: truth)
-            for edit in edits.prefix(8) {
-                let side: String, index: Int, glyph: Character
-                switch edit {
-                case let .remove(i, c, _): (side, index, glyph) = ("truth", i, c)
-                case let .insert(i, c, _): (side, index, glyph) = ("ocr", i, c)
-                }
-                let codes = glyph.unicodeScalars.map { String(format: "U+%04X", $0.value) }.joined(separator: "+")
-                print("[dewarp-diff] \(stage) \(side)[\(index)]=\(glyph) \(codes) before:\(line(input, at: index)) after:\(line(output, at: index))")
-            }
-        }
     }
 
     /// 总装复核（build/acceptance/m6/dewarp-review）发现的两个问题：
@@ -386,70 +334,3 @@ struct DewarpTests {
         #expect(Dewarp().analyze(page.flat.makeImage()) == nil, "平直页不应处理")
     }
 }
-
-#if os(macOS)
-/// 独立于准确率断言。按整页识别，只记录合成样本第二行，比较平台、字体和纠错。
-struct DewarpPixelProbeTests {
-    @Test("合成页像素与 Vision 纠错对照")
-    func comparePixels() async throws {
-        let serif = try ReplicaTypeface.make(appearance: .warm, size: SynthCurvedPage.fontSize, bold: false)
-        let samples = [SynthCurvedPage(), SynthCurvedPage(referenceFont: serif)]
-        for (index, page) in samples.enumerated() {
-            let font = CTFontCopyPostScriptName(page.typeface)
-            let version = CTFontCopyName(page.typeface, kCTFontVersionNameKey) as String? ?? "unknown"
-            let input = page.curved.makeImage()
-            let output = RGBAImage(try Dewarp().apply(input))
-            print("[pixel] \(font) \(version) Vision=\(RecognizeTextRequest().revision) \(ProcessInfo.processInfo.operatingSystemVersionString)")
-            var stages = [("flat", page.flat), ("curved", page.curved), ("flattened", output)]
-            if index == 0 {
-                // 仅作归因对照，不参与评分。第二行第七字占 x=50+6×24 起的 24 列。
-                // 保持压平页其余像素不动，分别换回平页的上半部、下方「木」和整个字。
-                for (label, rows) in [("upper", 159..<173), ("lower", 173..<184), ("whole", 159..<184)] {
-                    var control = output
-                    for y in rows {
-                        let start = (y * output.width + 194) * 4
-                        let span = start..<(start + 24 * 4)
-                        control.pixels[span] = page.flat.pixels[span]
-                    }
-                    stages.append((label, control))
-                }
-            }
-            for (stage, image) in stages {
-                var bytes = image.pixels
-                for i in stride(from: 3, to: bytes.count, by: 4) { bytes[i] = 255 }
-                let data = Data(bytes)
-                let hash = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
-                print("[pixel] \(font) \(stage) \(hash)")
-                // 仅允许已核验的固定合成平页，便于在另一系统重建相同输入。无字体文件或外部夹具。
-                if stage == "flat", hash == "e8d928ad3c452c14168c99c6ab2d0e6188ec498957eb3b1ddfcba5a630c88705",
-                   ProcessInfo.processInfo.environment["GITHUB_ACTIONS"] == "true" {
-                    let compressed = try (data as NSData).compressed(using: .lzma) as Data
-                    for start in stride(from: 0, to: compressed.count, by: 1536) {
-                        let block = compressed[start..<min(start + 1536, compressed.count)]
-                        print("[pixel-flat-lzma] \(start) \(block.base64EncodedString())")
-                    }
-                    if let mapping = Dewarp().mapping(for: input) {
-                        print("[pixel-map] \(try JSONEncoder().encode(mapping).base64EncodedString())")
-                    }
-                }
-                let raster = RGBAImage(width: image.width, height: image.height, pixels: bytes).makeImage()
-                for correction in [true, false] {
-                    var request = RecognizeTextRequest()
-                    request.recognitionLevel = .accurate
-                    request.recognitionLanguages = VisionTextRecognizer.defaultLanguages.map { Locale.Language(identifier: $0) }
-                    request.usesLanguageCorrection = correction
-                    let observations = try await request.perform(on: raster)
-                    let y = 1 - CGFloat(page.lineTops[1] - 9) / CGFloat(image.height)
-                    let row = observations.min {
-                        let a = $0.boundingBox.cgRect.midY
-                        let b = $1.boundingBox.cgRect.midY
-                        return abs(a - y) < abs(b - y)
-                    }
-                    let text = row?.topCandidates(1).first?.string ?? "(empty)"
-                    print("[pixel-ocr] \(font) \(stage) correction=\(correction) \(text)")
-                }
-            }
-        }
-    }
-}
-#endif
